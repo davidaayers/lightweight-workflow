@@ -37,7 +37,7 @@ decisions, with the same responsibility to verify outcomes and preserve guarante
 
 | Component | Purpose |
 |---|---|
-| Execution policy | Bounded execution, consequential planning, optional briefs, UI checkpoints, and review selection |
+| Execution policy | Bounded execution, optional issue tracking, consequential planning, optional briefs, UI checkpoints, and review selection |
 | `lightweight-change` skill and command | Build or resume a change through implementation, verification, reconciliation, and completion |
 | `explore` skill and command | Investigate a problem or compare ideas without implementing |
 | `code-review` skill and command | Prepare a scoped review, resolve findings, and track relevant evidence |
@@ -89,6 +89,40 @@ Restart OpenCode after installation/update. `/lightweight-change`, `/explore`, a
 self-contained and do not pin models or reasoning variants; choose those in the
 project's OpenCode configuration when needed. Their names match the conventional
 shared reviewers, so inspect existing definitions before adoption.
+
+## Optional GitHub tracking (0.2)
+
+An agent follows these instructions through the existing `lightweight-change`
+skill. There is no background synchronization, GitHub Action or installation
+dependency on `gh`. An absent tracking setting keeps the previous behavior.
+Updating a consumer preserves its adapter, so opt in separately in that file.
+Use a narrow pilot before replacing an existing backlog.
+
+Example adapter section (replace the illustrative coordinates and mappings):
+
+```markdown
+## Work Tracking
+
+Tracking: GitHub
+Repository: example-org/example-repo
+Scope: children of example-org/example-repo#123 and the parent itself.
+Other work: continue using the existing backlog.
+Board: example-org project 4. Status and Priority use policy names.
+Kind: existing kind labels. Decision needed: needs-owner label.
+Evidence: tracked design assets and test references in this repository.
+Remote writes: none without explicit permission.
+```
+
+Use one board with repository-filtered views for multiple projects. For an
+issue-only installation omit the board and specify status labels if needed.
+Owners must supply access and configure fields separately. A shared board
+can have a wider audience than a repository; check visibility before posting.
+
+Try "show what needs acceptance for #123", "resume #124" or "record the
+playtest result for #124". See [policy](payload/.opencode/workflow/policy.md#optional-issue-tracking)
+for ticket scope and lifecycle and [the skill](payload/.opencode/skills/lightweight-change/SKILL.md#github-operations)
+for operations, permissions and interrupted access. These rules guide the
+agent; the installer does not enforce tracker state or validate permissions.
 
 ## Explicit Updates And Drift
 

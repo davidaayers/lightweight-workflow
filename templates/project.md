@@ -19,6 +19,17 @@ verification or reconciliation. Investigate discoverable checks; do not manufact
 passing evidence when verification guidance is absent. Brief directories need not
 exist until a saved plan is useful. Use root-relative references inside briefs.
 
+## Work Tracking
+
+Tracking: off
+
+To opt in, replace `off` with `GitHub` and specify the exact `OWNER/REPO`,
+optional project owner and number, field/label mappings, durable evidence
+location and any explicitly authorized operations. Default remote access is
+read-only. Identify which work has migrated and where pending legacy work lives.
+See **Optional Issue Tracking** in policy and **GitHub Operations** in the
+`lightweight-change` skill.
+
 ## Project Overrides And Acceptance
 
 Declare only relevant additions or overrides: behavioral/security/persistence

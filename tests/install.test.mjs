@@ -9,6 +9,8 @@ import { install } from "../install.mjs";
 import { ADAPTER_PATH, STATE_PATH, MANAGED_PATHS, verifyInstallation } from "../payload/.opencode/workflow/verify-installation.mjs";
 
 const moduleRoot = dirname(dirname(fileURLToPath(import.meta.url)));
+const version = JSON.parse(readFileSync(join(moduleRoot, "package.json"), "utf8")).version;
+const nextVersion = `${version}-test`;
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), "lightweight-workflow-test-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -28,7 +30,7 @@ function nextSource(root) {
     cpSync(join(moduleRoot, path), join(source, path), { recursive: true });
   }
   const packageJson = JSON.parse(read(source, "package.json"));
-  packageJson.version = "0.1.1";
+  packageJson.version = nextVersion;
   put(source, "package.json", JSON.stringify(packageJson));
   put(source, `payload/${MANAGED_PATHS[0]}`, `${read(source, `payload/${MANAGED_PATHS[0]}`)}\nNext policy revision.\n`);
   return source;
@@ -42,7 +44,8 @@ test("fresh install is reproducible, preserves unrelated owners, and needs no mo
   assert.equal(result.changed.length, MANAGED_PATHS.length);
   assert.equal(read(project, "AGENTS.md"), "Project constraints\n");
   assert.equal(read(project, ".opencode/skills/custom/SKILL.md"), "Project-specific skill\n");
-  assert.equal(verifyInstallation(project).version, "0.1.0");
+  assert.equal(verifyInstallation(project).version, version);
+  assert.match(read(project, ADAPTER_PATH), /^Tracking: off$/m);
   assert.equal(install(project, { check: true }).changed.length, 0);
   const cli = spawnSync(process.execPath, [join(project, ".opencode/workflow/verify-installation.mjs")], { encoding: "utf8" });
   assert.equal(cli.status, 0, cli.stderr);
@@ -57,7 +60,8 @@ test("check is read-only on a missing install and on source-version drift", t =>
   const state = read(project, STATE_PATH);
   const policy = read(project, MANAGED_PATHS[0]);
   const source = nextSource(root);
-  assert.throws(() => install(project, { check: true, source }), /0\.1\.1/);
+  assert.throws(() => install(project, { check: true, source }),
+    error => error.message.startsWith(`Installation differs from module ${nextVersion}:`));
   assert.equal(read(project, STATE_PATH), state);
   assert.equal(read(project, MANAGED_PATHS[0]), policy);
 });
@@ -83,7 +87,7 @@ test("explicit updates change only managed source and retain project adapter", t
   const source = nextSource(root);
   assert.deepEqual(install(project, { source }).changed, [MANAGED_PATHS[0]]);
   assert.equal(read(project, ADAPTER_PATH), "Custom project adapter\n");
-  assert.equal(verifyInstallation(project).version, "0.1.1");
+  assert.equal(verifyInstallation(project).version, nextVersion);
   assert.equal(install(project, { check: true, source }).changed.length, 0);
 });
 
@@ -111,7 +115,7 @@ test("a retry accepts files already equal to new source while updating the old l
   put(project, MANAGED_PATHS[0], read(source, `payload/${MANAGED_PATHS[0]}`));
   assert.throws(() => verifyInstallation(project), /edited/);
   assert.equal(install(project, { source }).changed.length, 0);
-  assert.equal(verifyInstallation(project).version, "0.1.1");
+  assert.equal(verifyInstallation(project).version, nextVersion);
 });
 
 test("malformed/foreign ledger and symlinked managed parents cannot authorize writes", t => {

@@ -9,8 +9,8 @@ user authorization governs; this policy supplies defaults within that boundary.
 | Owner | Responsibility |
 |---|---|
 | Project adapter and its named documents | Stack/product guarantees, documentation owners, checks, release/audit gates, and explicit policy overrides |
-| This policy | Execution decisions, consequential escalation, review selection/budget, UI timing, and optional-plan lifecycle |
-| `lightweight-change` skill | Start/resume, implementation, completion, and safe brief moves |
+| This policy | Execution decisions, issue lifecycle, consequential escalation, review selection/budget, UI timing, and optional-plan lifecycle |
+| `lightweight-change` skill | Start/resume, tracker operations, implementation, completion, and safe brief moves |
 | `code-review` skill | Primary-agent review handoff and finding resolution |
 | `explore` skill | Thinking-only investigation and implementation handoff |
 | `workflow/review-contract.md` | Common reviewer inspection/output contract for this workflow |
@@ -44,6 +44,49 @@ in-scope work safely and report concrete blockers. Use the project's deferred-wo
 owner for genuinely deferred obligations. Development process creates no product
 requirements. No workflow step authorizes commits, branches, merges, pushes,
 deployment, or publishing without the required explicit user authorization.
+
+## Optional Issue Tracking
+
+Only an explicit `Tracking: GitHub` in the project adapter enables routine
+issue handling. Otherwise keep the conversation-first workflow, including
+existing project backlog rules. Tracking grants no permission to publish.
+An explicit user request or applicable standing permission must cover each
+kind of remote change. Exploration and status checks remain read-only.
+
+**When to track.** Reuse the issue for the outcome. Propose a new issue for
+work that needs independent prioritization, resumption, handoff, a dependency,
+or later acceptance. Keep ordinary questions, incidental fixes and visual
+iterations in conversation or the current issue. Capture an idea in Inbox
+when asked; discussing it never commits the project to building it.
+
+**Size and priority.** An Epic groups independently acceptable outcomes.
+Use a child issue for each such deliverable and checkboxes for steps sharing
+its acceptance. Default kinds: Epic, Feature, Bug, Polish, Research, Acceptance,
+Operations and Technical debt. Use the adapter's existing labels or fields.
+Priority is High, Normal, Low or unset pending triage. Preserve user priorities.
+Parentage groups work; only a genuine prerequisite blocks it.
+
+**Ownership.** Issues own planned work, dependencies, acceptance criteria
+and delivery evidence. The project board owns priority and workflow status.
+Repository owners retain design, rules, decisions, tests and reusable assets.
+Link supporting documents; avoid a second progress checklist. Existing briefs
+retain unresolved decisions and acceptance until explicitly reconciled.
+
+| Status | Entry condition |
+|---|---|
+| Inbox | Captured for triage |
+| Backlog | Retained for consideration, timing open |
+| Ready | Scope and acceptance clear; prerequisites met |
+| In progress | Implementation or an agreed investigation has started |
+| Awaiting acceptance | Required work and checks complete except named human acceptance |
+| Done | Agreed outcome, verification, review, documentation and acceptance complete |
+
+Flag blockers and decisions separately, identifying who or what is needed.
+Keep failed checks and missing technical evidence open. Return rejected work
+to active work or backlog as appropriate. Cancel only by explicit decision;
+record the reason and close as not planned, never as completed. An Epic
+requires its own acceptance and disposition of all children. A completed
+experiment establishes findings only, not production readiness.
 
 ## Plan For Consequences
 
