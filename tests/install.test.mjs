@@ -46,10 +46,27 @@ test("fresh install is reproducible, preserves unrelated owners, and needs no mo
   assert.equal(read(project, ".opencode/skills/custom/SKILL.md"), "Project-specific skill\n");
   assert.equal(verifyInstallation(project).version, version);
   assert.match(read(project, ADAPTER_PATH), /^Tracking: off$/m);
+  assert.match(read(project, ADAPTER_PATH), /^Devlog: off$/m);
+  assert(!existsSync(join(project, "devlog")));
   assert.equal(install(project, { check: true }).changed.length, 0);
   const cli = spawnSync(process.execPath, [join(project, ".opencode/workflow/verify-installation.mjs")], { encoding: "utf8" });
   assert.equal(cli.status, 0, cli.stderr);
   assert.match(cli.stdout, /managed files match/);
+});
+
+test("devlog opt-in stays project-owned and independent of issue tracking across updates", t => {
+  const { root, project } = fixture(t);
+  install(project);
+  const adapter = read(project, ADAPTER_PATH).replace("Devlog: off", "Devlog: automatic\nDirectory: journal/");
+  put(project, ADAPTER_PATH, adapter);
+  const story = "journal/2026-01-15-study/README.md";
+  put(project, story, "Existing study\n");
+  install(project, { source: nextSource(root) });
+  assert.equal(read(project, ADAPTER_PATH), adapter);
+  assert.match(adapter, /^Tracking: off$/m);
+  assert.equal(read(project, story), "Existing study\n");
+  assert(!existsSync(join(project, "devlog")));
+  verifyInstallation(project);
 });
 
 test("check is read-only on a missing install and on source-version drift", t => {

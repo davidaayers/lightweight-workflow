@@ -90,6 +90,30 @@ self-contained and do not pin models or reasoning variants; choose those in the
 project's OpenCode configuration when needed. Their names match the conventional
 shared reviewers, so inspect existing definitions before adoption.
 
+## Optional devlog (0.3)
+
+To try this in a private project, add this section to the project adapter,
+or edit the existing section after a fresh install:
+
+```markdown
+## Devlog
+
+Devlog: automatic
+Directory: devlog/
+Audience: internal editorial drafting only.
+```
+
+During normal work, the agent can save a revealing before/after comparison
+and explain the decision in a dated Markdown entry at the usual checkpoint.
+Later sessions extend the same story. Routine work needs no entry. A reader
+can discover changes from Git history under the configured directory.
+This is an agent instruction, with no watcher, scheduled job, extra model
+call or publishing integration. Tracking can stay off. Existing adapters
+remain unchanged on upgrade. Set `Devlog: off` to stop future capture.
+
+See [eligibility and safety](payload/.opencode/workflow/policy.md#optional-devlog)
+and [capture, format and size guidance](payload/.opencode/skills/lightweight-change/SKILL.md#devlog-capture).
+
 ## Optional GitHub tracking (0.2)
 
 An agent follows these instructions through the existing `lightweight-change`

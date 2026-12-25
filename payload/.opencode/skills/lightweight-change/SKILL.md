@@ -97,16 +97,60 @@ changes. A failed board update does not justify creating another issue.
 - Keep decisions, actual evidence, and blockers in the conversation or existing plan.
   Missing/failed required checks leave work pending; continue safe independent work.
 
+## Devlog Capture
+
+Apply **Optional Devlog** in policy. For eligible work, the primary agent
+handles capture within the current session, without a separate prompt or job.
+
+- Before replacing a revealing intermediate result, keep a safe representative
+  sample in project scratch and note what changed and why. Prefer existing
+  captures. At a pause, hand off the story and any durable references under
+  the project's retention rules. Do not rely on expiring scratch across sessions.
+- At the completion checkpoint, before scoped diff inspection and scratch
+  cleanup, look for a matching entry by subject or issue in the adapter's
+  directory (default `devlog/`). Extend it in place, preserving the original
+  date, prior context and unrelated edits. Otherwise use
+  `YYYY-MM-DD-short-subject/README.md` with the actual story date. Keep the
+  resolved destination inside the repository; skip ambiguous collisions or
+  unsafe paths. Create nothing for routine work.
+- Use YAML front matter as below. Choose a short category and accurate stage.
+  Set `issues: []` without related tickets. Write a concise factual account of
+  the starting point, experiment, result and any remaining uncertainty. Use
+  relative Markdown links with descriptive captions. No marketing copy needed.
+
+```markdown
+---
+date: 2026-01-15
+category: art-direction
+issues: [12]
+stage: prototype
+usage: internal-drafting
+---
+
+# A title describing the change
+```
+
+- Link existing tracked assets where practical. Inspect selected files and
+  metadata before including small local copies; exclude raw sessions and
+  production masters. Check links and size (`du -sk <entry>` or equivalent).
+  Above 10 MiB per entry, or the adapter's override, prefer fewer examples,
+  smaller previews or text alone. This is advisory. Omit unsafe or broken
+  material before review. Include the entry in normal diff inspection and
+  the authorized commit; no extra gate, tracker update or separate commit
+  just for automatic capture.
+
 ## Iterative UI Work
 
 Use the policy's checkpoint timing and declared guarantees. Establish named surfaces,
 baseline, owners, and overlap once. Keep accepted tweaks, changed paths, pending
 reconciliation, and evidence in conversation. Use the project's local feedback
-tooling. Retain the record and pending state on pause/handoff.
+tooling. Apply **Devlog Capture** during eligible iterations. Retain the
+record and pending state on pause/handoff.
 
 ## Finish
 
-1. Inspect accumulated scoped changes, including new files. Confirm acceptance,
+1. Apply **Devlog Capture** if enabled, then inspect accumulated scoped
+   changes, including new files. Confirm acceptance,
    affected current-owner agreement, and required checks. Rerun only affected/failed
    evidence. For UI iteration, do this at the selected checkpoint.
 2. Apply **Review Selection** through `code-review`. Supply the request/record,

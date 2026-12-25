@@ -9,8 +9,8 @@ user authorization governs; this policy supplies defaults within that boundary.
 | Owner | Responsibility |
 |---|---|
 | Project adapter and its named documents | Stack/product guarantees, documentation owners, checks, release/audit gates, and explicit policy overrides |
-| This policy | Execution decisions, issue lifecycle, consequential escalation, review selection/budget, UI timing, and optional-plan lifecycle |
-| `lightweight-change` skill | Start/resume, tracker operations, implementation, completion, and safe brief moves |
+| This policy | Execution decisions, issue lifecycle, devlog eligibility, consequential escalation, review selection/budget, UI timing, and optional-plan lifecycle |
+| `lightweight-change` skill | Start/resume, tracker operations, devlog capture, implementation, completion, and safe brief moves |
 | `code-review` skill | Primary-agent review handoff and finding resolution |
 | `explore` skill | Thinking-only investigation and implementation handoff |
 | `workflow/review-contract.md` | Common reviewer inspection/output contract for this workflow |
@@ -87,6 +87,29 @@ to active work or backlog as appropriate. Cancel only by explicit decision;
 record the reason and close as not planned, never as completed. An Epic
 requires its own acceptance and disposition of all children. A completed
 experiment establishes findings only, not production readiness.
+
+## Optional Devlog
+
+Only an explicit `Devlog: automatic` in the project adapter enables capture
+during authorized implementation or creative work. Missing or off means no
+automatic entries. This is independent of issue tracking. Respect narrower
+user instructions, including file boundaries. Exploration, planning, review
+and status requests stay read-only unless the user separately requests a story.
+
+Capture a story when a reader could learn something specific about how the
+project was made: a revealing comparison, an unexpected result, a design
+tradeoff, an unusual failure or an observable breakthrough. Skip routine fixes,
+maintenance, progress recaps and changes that only edit the devlog. Use one
+entry per story across sessions. Devlogs are historical editorial sources;
+they never own requirements, work status, approval or verification evidence.
+
+Use only facts and material safe for the repository's visibility and the
+declared audience. Omit uncertain rights, confidential or embargoed details,
+personal data, credentials, raw conversations, private logs and identifying
+metadata. Never invent quotes, reactions, measurements or release claims.
+Internal drafting grants no publication rights. No additional paid generation,
+agent run, remote write or distribution is authorized by this setting.
+If capture would be unsafe or disproportionate, omit it and continue the work.
 
 ## Plan For Consequences
 

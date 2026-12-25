@@ -30,6 +30,16 @@ read-only. Identify which work has migrated and where pending legacy work lives.
 See **Optional Issue Tracking** in policy and **GitHub Operations** in the
 `lightweight-change` skill.
 
+## Devlog
+
+Devlog: off
+
+For automatic capture replace `off` with `automatic` only if the repository
+is appropriate for internal editorial material. Optionally name a repository
+directory (default `devlog/`), exclusions and an advisory size budget per
+story (default 10 MiB). See **Optional Devlog** in policy and **Devlog Capture**
+in the `lightweight-change` skill.
+
 ## Project Overrides And Acceptance
 
 Declare only relevant additions or overrides: behavioral/security/persistence
