@@ -57,6 +57,11 @@ scoped modules. File ownership and maintenance boundaries are detailed below.
 
 ## Install And Adopt
 
+For game projects, see the [Furiously Inactive game workspace convention](game-workspace.md)
+when setting up a checkout or deciding where to keep art, builds, and evidence.
+This optional guide lives in the module repository. The installer leaves workspace
+layout to each project.
+
 From this module's checkout:
 
 ```bash
