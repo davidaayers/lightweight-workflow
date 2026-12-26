@@ -6,10 +6,10 @@ only when needed. A fresh checkout should contain everything needed to resume
 development except documented external dependencies, credentials, and private data.
 
 ```text
-furiously-inactive/
+furiously-inactive/games/
 └── <game>/
     ├── <game>-main-repo/          # Primary Git checkout
-    ├── <game>-<name>/             # Temporary Git worktree, one per task
+    ├── worktrees/<game>-<name>/   # Temporary Git worktree, one per task
     ├── backups/
     │   ├── database/
     │   └── deployments/
@@ -24,8 +24,8 @@ furiously-inactive/
         └── retired-projects/
 ```
 
-For example, `mahjabble-main-repo/` and `mahjabble-achievements/` sit beside
-each other under `mahjabble/`. Use Git to create and remove worktrees under
+For example, `mahjabble/` contains `mahjabble-main-repo/` and
+`worktrees/mahjabble-achievements/`. Use Git to create and remove worktrees under
 the game's branch and approval rules.
 
 ## What goes in Git
