@@ -103,9 +103,11 @@ Directory: devlog/
 Audience: internal editorial drafting only.
 ```
 
-During normal work, the agent can save a revealing before/after comparison
-and explain the decision in a dated Markdown entry at the usual checkpoint.
-Later sessions extend the same story. Routine work needs no entry. A reader
+At each completion checkpoint the agent reviews the whole increment, including
+maintenance, infrastructure and workflow changes. It records each qualifying
+story without prompting and mentions the entry or a capture blocker at handoff.
+For example, record what a restore drill proved and what remained untested.
+A routine backup rotation needs no entry. Later sessions extend the same story. A reader
 can discover changes from Git history under the configured directory.
 This is an agent instruction, with no watcher, scheduled job, extra model
 call or publishing integration. Tracking can stay off. Existing adapters

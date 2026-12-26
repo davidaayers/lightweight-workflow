@@ -91,15 +91,19 @@ experiment establishes findings only, not production readiness.
 ## Optional Devlog
 
 Only an explicit `Devlog: automatic` in the project adapter enables capture
-during authorized implementation or creative work. Missing or off means no
+during authorized implementation, creative work and maintenance. Missing or off means no
 automatic entries. This is independent of issue tracking. Respect narrower
 user instructions, including file boundaries. Exploration, planning, review
 and status requests stay read-only unless the user separately requests a story.
 
-Capture a story when a reader could learn something specific about how the
+Capture a story without prompting when a reader could learn something specific about how the
 project was made: a revealing comparison, an unexpected result, a design
-tradeoff, an unusual failure or an observable breakthrough. Skip routine fixes,
-maintenance, progress recaps and changes that only edit the devlog. Use one
+tradeoff, an unusual failure or an observable breakthrough. Explicitly consider
+consequential maintenance, infrastructure discoveries and changes to how a
+team develops or verifies its work. A recovery rehearsal that reveals what
+can be restored or a migration that exposes hidden dependencies can qualify
+even when no product code changes. Skip routine upkeep, mechanical fixes,
+progress recaps and changes that only edit the devlog. Use one
 entry per story across sessions. Devlogs are historical editorial sources;
 they never own requirements, work status, approval or verification evidence.
 

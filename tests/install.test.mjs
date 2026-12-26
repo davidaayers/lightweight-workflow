@@ -69,6 +69,19 @@ test("devlog opt-in stays project-owned and independent of issue tracking across
   verifyInstallation(project);
 });
 
+test("installed completion instructions route non-product work through automatic devlog capture", t => {
+  const { project } = fixture(t);
+  install(project);
+  const policy = read(project, ".opencode/workflow/policy.md").split("## Optional Devlog\n")[1].split("\n## ")[0];
+  const skill = read(project, ".opencode/skills/lightweight-change/SKILL.md");
+  const capture = skill.split("## Devlog Capture\n")[1].split("\n## ")[0];
+  const finish = skill.split("## Finish\n")[1].split("\n## ")[0];
+  assert.match(policy, /consequential maintenance, infrastructure discoveries/);
+  assert.match(capture, /maintenance, infrastructure and workflow/);
+  assert.match(finish, /Apply \*\*Devlog Capture\*\*.*before.*scoped diff/s);
+  assert.match(finish, /qualifying\s+story is in the diff or already covered/);
+});
+
 test("check is read-only on a missing install and on source-version drift", t => {
   const { root, project } = fixture(t);
   assert.throws(() => install(project, { check: true }), /differs/);

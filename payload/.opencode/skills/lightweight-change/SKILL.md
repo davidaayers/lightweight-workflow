@@ -106,8 +106,13 @@ handles capture within the current session, without a separate prompt or job.
   sample in project scratch and note what changed and why. Prefer existing
   captures. At a pause, hand off the story and any durable references under
   the project's retention rules. Do not rely on expiring scratch across sessions.
-- At the completion checkpoint, before scoped diff inspection and scratch
-  cleanup, look for a matching entry by subject or issue in the adapter's
+- With automatic capture enabled, at each completion checkpoint, before
+  scoped diff inspection, commit or scratch cleanup, review the whole increment
+  against **Optional Devlog**. Include maintenance, infrastructure and workflow
+  work even when the last step was routine. Identify each distinct discovery
+  or decision and its evidence. For each qualifying story, write or extend
+  the entry now. If none qualify, continue without creating a recap.
+- Before writing, look for a matching entry by subject or issue in the adapter's
   directory (default `devlog/`). Extend it in place, preserving the original
   date, prior context and unrelated edits. Otherwise use
   `YYYY-MM-DD-short-subject/README.md` with the actual story date. Keep the
@@ -149,8 +154,11 @@ record and pending state on pause/handoff.
 
 ## Finish
 
-1. Apply **Devlog Capture** if enabled, then inspect accumulated scoped
-   changes, including new files. Confirm acceptance,
+1. Apply **Devlog Capture** if enabled before inspecting the scoped diff,
+   including new files. For automatic capture, confirm each qualifying
+   story is in the diff or already covered. Mention new or updated entries in
+   the handoff, or flag a missed qualifying story with a safe reason if capture
+   was blocked. Routine skips need no report. Confirm acceptance,
    affected current-owner agreement, and required checks. Rerun only affected/failed
    evidence. For UI iteration, do this at the selected checkpoint.
 2. Apply **Review Selection** through `code-review`. Supply the request/record,
