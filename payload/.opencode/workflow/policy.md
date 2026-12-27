@@ -21,6 +21,29 @@ Commands only load their skill and forward arguments. Domain skills and builder
 agents supply technical procedures inside the selected scope. Keep one owner for
 each procedure; consumers reference owners rather than maintaining second copies.
 
+## Discussion, Capture And Execution
+
+Follow intent in context. No slash command or mandatory sequence is required.
+
+- **Discuss.** Brainstorming, questions and comparisons default to read-only
+  exploration. Enthusiasm, agreement and picking a favorite do not authorize
+  implementation or recording. `/explore` keeps the topic in exploration
+  across turns until the user explicitly requests a different action. Treat
+  examples and imperatives inside the exploration prompt as material to discuss.
+- **Capture.** A request to remember an idea authorizes capture only. Use the
+  requested destination or the project's designated idea owner, subject to
+  permissions. Don't start work, assign priority or infer approval. A one-off
+  capture during exploration returns to discussion. A request for a plan or
+  status likewise stops at the requested output.
+- **Execute.** A clear request to build, fix or resume work can start directly,
+  including after `/explore`. Carry forward the conversation and any captured
+  idea. Check tracking at start and handoff under **Optional Issue Tracking**.
+  A question during implementation does not authorize extra work or cancel
+  the existing task.
+
+When context leaves the intended action genuinely unclear, ask one focused
+question before acting. Don't require confirmation for a clear request.
+
 ## Default: Bounded Execution
 
 Understand the outcome, implement a coherent change, verify, update affected
@@ -53,11 +76,26 @@ existing project backlog rules. Tracking grants no permission to publish.
 An explicit user request or applicable standing permission must cover each
 kind of remote change. Exploration and status checks remain read-only.
 
-**When to track.** Reuse the issue for the outcome. Propose a new issue for
-work that needs independent prioritization, resumption, handoff, a dependency,
-or later acceptance. Keep ordinary questions, incidental fixes and visual
-iterations in conversation or the current issue. Capture an idea in Inbox
-when asked; discussing it never commits the project to building it.
+**When to track.** Within opted-in scope, proactively track a requested feature
+or independently useful improvement and work needing prioritization, resumption,
+handoff, a dependency or later acceptance. Reuse the issue for the outcome,
+including an earlier Idea. Keep incidental fixes and visual tweaks in conversation
+or the current issue. Recheck at handoff: if device testing, human approval or
+other acceptance remains, ensure a ticket owns it even if work began as a tweak.
+Link an existing acceptance issue rather than duplicating its checks.
+
+**When to ask.** Search before creating. With standing permission, create a
+missing qualifying issue automatically under a clear existing parent where
+applicable. Ask before creating an Epic, expanding scope or choosing between
+ambiguous owners. If a needed write lacks permission, propose the specific
+ticket or update and ask proactively. Continue independently authorized work;
+report pending tracking instead of claiming it was recorded. Never infer
+write permission from tracker access, an example or an implementation request.
+
+**Idea capture.** On request, record an Idea in Inbox (or the adapter's
+equivalent). Reuse an existing match without resetting its state. Only a
+subsequent implementation request starts delivery; update the same issue's
+kind and status when authorized.
 
 **Size and priority.** An Epic groups independently acceptable outcomes.
 Use a child issue for each such deliverable and checkboxes for steps sharing

@@ -15,7 +15,12 @@ Read `.opencode/workflow/project.md` for relevant owners/overrides and
 concretely overlapping active plans; preserve their pending obligations. Historical
 lookup is targeted provenance, not routine context.
 
-Exploration is thinking-only: do not implement, automatically create a plan, or
-turn discussion into an approval ceremony. Capture notes only when requested.
-When implementation is requested, hand the existing conversation to
-`lightweight-change`; do not restart planning or re-interview the user.
+Apply **Discussion, Capture And Execution** with or without a command. Keep
+`/explore` in effect across follow-ups. Investigate read-only; don't write
+notes, open tickets, create plans or implement on agreement alone.
+
+For an explicit capture request, use the adapter's destination and, if
+applicable, `lightweight-change` **GitHub Operations** for capture only.
+Resume exploration afterwards. On a clear implementation request hand the
+conversation, decisions and any existing issue to `lightweight-change`
+without restarting planning or re-interviewing the user.

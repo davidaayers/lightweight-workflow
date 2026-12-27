@@ -23,10 +23,17 @@ exist until a saved plan is useful. Use root-relative references inside briefs.
 
 Tracking: off
 
+Idea destination: ask if unspecified.
+Remote writes: require explicit permission.
+
 To opt in, replace `off` with `GitHub` and specify the exact `OWNER/REPO`,
 optional project owner and number, field/label mappings, durable evidence
 location and any explicitly authorized operations. Default remote access is
 read-only. Identify which work has migrated and where pending legacy work lives.
+To delegate routine tracking, replace the remote writes line with a bounded
+grant naming permitted parents, kinds, relationships and board updates.
+Specify whether requested idea capture and promotion are covered. Keep new
+Epics and scope changes subject to approval. See the module README example.
 See **Optional Issue Tracking** in policy and **GitHub Operations** in the
 `lightweight-change` skill.
 

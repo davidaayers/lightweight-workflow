@@ -54,6 +54,30 @@ test("fresh install is reproducible, preserves unrelated owners, and needs no mo
   assert.match(cli.stdout, /managed files match/);
 });
 
+test("intent guidance ships without granting tracker writes or replacing an existing grant", t => {
+  const { root, project } = fixture(t);
+  install(project);
+  const adapter = read(project, ADAPTER_PATH);
+  assert.match(adapter, /^Tracking: off$/m);
+  assert.match(adapter, /^Remote writes: require explicit permission\.$/m);
+  const policy = read(project, ".opencode/workflow/policy.md");
+  const explore = read(project, ".opencode/skills/explore/SKILL.md");
+  const change = read(project, ".opencode/skills/lightweight-change/SKILL.md");
+  for (const text of [policy, explore, change]) assert.match(text, /Discussion, Capture And Execution/);
+  assert.match(explore, /`\/explore` in effect across follow-ups/);
+  assert.match(explore, /capture only\.\s+Resume exploration/);
+  assert.match(change.split("## Start Or Resume")[1].split("## GitHub Operations")[0], /When to track/);
+  assert.match(change.split("## Finish")[1], /Recheck \*\*When to track\*\*/);
+  assert.match(policy, /Reuse the issue for the outcome,\s+including an earlier Idea/);
+  assert.match(policy, /lacks permission, propose the specific\s+ticket or update and ask/);
+
+  const grant = "Tracking: GitHub\nRepository: example/team\nRemote writes: capture Ideas under #42 only.\n";
+  put(project, ADAPTER_PATH, grant);
+  install(project, { source: nextSource(root) });
+  assert.equal(read(project, ADAPTER_PATH), grant);
+  verifyInstallation(project);
+});
+
 test("devlog opt-in stays project-owned and independent of issue tracking across updates", t => {
   const { root, project } = fixture(t);
   install(project);

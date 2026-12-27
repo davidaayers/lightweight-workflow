@@ -95,6 +95,22 @@ self-contained and do not pin models or reasoning variants; choose those in the
 project's OpenCode configuration when needed. Their names match the conventional
 shared reviewers, so inspect existing definitions before adoption.
 
+## From discussion to delivery (0.4)
+
+| Example | Expected response |
+|---|---|
+| “What if we let people save searches?” | Discuss options, with no writes. |
+| `/explore saved searches` then “I love the second option” | Keep exploring. No plan, ticket or implementation. |
+| “Save that idea for later” | Capture only, using the project's destination and permissions. Stay in discussion. |
+| “Let's build it” | Reuse the conversation and any captured Idea. Check tracking and start implementation. |
+| “Tighten the spacing” during delivery | Keep the tweak with the current work. |
+| “We still need someone to test it on a real device” | Check that an issue owns the outstanding acceptance in tracked scope. |
+
+The [intent policy](payload/.opencode/workflow/policy.md#discussion-capture-and-execution)
+works with tracking off. Existing adapters keep their permissions on upgrade.
+For a local-only project, set `Idea destination: docs/ideas.md` or name another
+existing owner. A clear build request can skip exploration and capture.
+
 ## Optional devlog (0.3)
 
 To try this in a private project, add this section to the project adapter,
@@ -143,6 +159,24 @@ Kind: existing kind labels. Decision needed: needs-owner label.
 Evidence: tracked design assets and test references in this repository.
 Remote writes: none without explicit permission.
 ```
+
+For automatic tracking, replace the remote writes line in that example with
+a grant adapted to your project. The following assumes the board has matching
+Kind and Status fields; replace the Kind label mapping accordingly:
+
+```markdown
+Idea destination: GitHub Inbox under the parent in Scope.
+Standing permission: within Scope, after checking for duplicates, create
+Feature, Polish, Bug or Acceptance sub-issues for authorized work, and Idea
+sub-issues only on a capture request. Link them to the existing parent, add
+them to the board, update Kind and Status, and record progress and acceptance.
+On a build request promote a matching Idea in place. Ask before creating
+Epics, broadening scope, closing issues or changing priorities.
+```
+
+With this grant, a clear in-scope feature request needs no separate ticket
+prompt. Without it the agent proposes a missing ticket and asks for permission.
+Installing the module alone grants no remote writes.
 
 Use one board with repository-filtered views for multiple projects. For an
 issue-only installation omit the board and specify status labels if needed.
