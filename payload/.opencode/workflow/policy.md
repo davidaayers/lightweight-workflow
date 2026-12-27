@@ -142,7 +142,11 @@ team develops or verifies its work. A recovery rehearsal that reveals what
 can be restored or a migration that exposes hidden dependencies can qualify
 even when no product code changes. Skip routine upkeep, mechanical fixes,
 progress recaps and changes that only edit the devlog. Use one
-entry per story across sessions. Devlogs are historical editorial sources;
+entry per story across sessions. For visual stories, illustrations are expected
+by default when safe material is available. With automatic capture enabled,
+the primary agent must report the devlog outcome at each completion checkpoint,
+even when no entry changed. See **Devlog Capture** for the handoff format.
+Devlogs are historical editorial sources;
 they never own requirements, work status, approval or verification evidence.
 
 Use only facts and material safe for the repository's visibility and the

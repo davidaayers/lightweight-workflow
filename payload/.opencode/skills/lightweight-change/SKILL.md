@@ -122,6 +122,15 @@ handles capture within the current session, without a separate prompt or job.
   work even when the last step was routine. Identify each distinct discovery
   or decision and its evidence. For each qualifying story, write or extend
   the entry now. If none qualify, continue without creating a recap.
+- Trace the decision through the available conversation and earlier attempts.
+  Include the observation that changed the direction and why a discarded
+  approach mattered. Summarize in your own words; respect policy exclusions.
+- Illustrate visual stories without waiting for a request. Embed a small
+  sequence of representative previews in story order: the starting point,
+  meaningful alternatives, revealing failures, intermediate discoveries and
+  the result, as applicable. When motion matters, include an animated preview
+  from available footage or a sequence of stills. Use descriptive alt text.
+  If media is unavailable or unsafe, keep the safe story and disclose the gap.
 - Before writing, look for a matching entry by subject or issue in the adapter's
   directory (default `devlog/`). Extend it in place, preserving the original
   date, prior context and unrelated edits. Otherwise use
@@ -147,12 +156,27 @@ usage: internal-drafting
 
 - Link existing tracked assets where practical. Inspect selected files and
   metadata before including small local copies; exclude raw sessions and
-  production masters. Check links and size (`du -sk <entry>` or equivalent).
+  production masters. Verify embedded media opens and animations play.
+  Check links and size (`du -sk <entry>` or equivalent).
   Above 10 MiB per entry, or the adapter's override, prefer fewer examples,
   smaller previews or text alone. This is advisory. Omit unsafe or broken
   material before review. Include the entry in normal diff inspection and
   the authorized commit; no extra gate, tracker update or separate commit
   just for automatic capture.
+
+### Devlog announcement
+
+With automatic capture enabled, include a visible line in the final response
+at each completion checkpoint for eligible work. Report once per checkpoint,
+not per tweak. Skip announcements for read-only discussion and status checks.
+Use the applicable outcomes below; combine updated and pending when necessary.
+
+- 📖 **Devlog updated** — link each created or extended entry by title,
+  summarize what it captured and mention any illustrations or animation.
+- 📖 **Devlog reviewed** — briefly explain why no entry changed (for example,
+  routine upkeep or an existing entry already covers the story).
+- 📖 **Devlog pending** — identify a missed qualifying story or missing
+  illustration, give a safe reason and say what remains, if anything.
 
 ## Iterative UI Work
 
@@ -166,9 +190,8 @@ record and pending state on pause/handoff.
 
 1. Apply **Devlog Capture** if enabled before inspecting the scoped diff,
    including new files. For automatic capture, confirm each qualifying
-   story is in the diff or already covered. Mention new or updated entries in
-   the handoff, or flag a missed qualifying story with a safe reason if capture
-   was blocked. Routine skips need no report. Confirm acceptance,
+   story is in the diff or already covered, or identify a capture gap.
+   Include the **Devlog announcement** in the final handoff. Confirm acceptance,
    affected current-owner agreement, and required checks. Rerun only affected/failed
    evidence. For UI iteration, do this at the selected checkpoint.
 2. Apply **Review Selection** through `code-review`. Supply the request/record,

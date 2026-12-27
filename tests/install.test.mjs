@@ -106,6 +106,23 @@ test("installed completion instructions route non-product work through automatic
   assert.match(finish, /qualifying\s+story is in the diff or already covered/);
 });
 
+test("installed devlog instructions cover visual progression and announce every checkpoint outcome", t => {
+  const { project } = fixture(t);
+  install(project);
+  const policy = read(project, ".opencode/workflow/policy.md");
+  const skill = read(project, ".opencode/skills/lightweight-change/SKILL.md");
+  const capture = skill.split("## Devlog Capture\n")[1].split("\n## ")[0];
+  const finish = skill.split("## Finish\n")[1].split("\n## ")[0];
+  assert.match(policy, /automatic capture enabled,.*report the devlog outcome at each completion checkpoint/s);
+  assert.match(capture, /Embed.*starting point.*alternatives.*failures.*result.*animated preview/s);
+  assert.match(capture, /automatic capture enabled.*final response.*once per checkpoint/s);
+  for (const outcome of ["updated", "reviewed", "pending"]) {
+    assert(capture.includes(`**Devlog ${outcome}**`), `missing devlog outcome: ${outcome}`);
+  }
+  assert.match(finish, /Include the \*\*Devlog announcement\*\*/);
+  assert.doesNotMatch(finish, /Routine skips need no report/);
+});
+
 test("check is read-only on a missing install and on source-version drift", t => {
   const { root, project } = fixture(t);
   assert.throws(() => install(project, { check: true }), /differs/);

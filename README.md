@@ -111,7 +111,7 @@ works with tracking off. Existing adapters keep their permissions on upgrade.
 For a local-only project, set `Idea destination: docs/ideas.md` or name another
 existing owner. A clear build request can skip exploration and capture.
 
-## Optional devlog (0.3)
+## Optional devlog (0.5)
 
 To try this in a private project, add this section to the project adapter,
 or edit the existing section after a fresh install:
@@ -126,7 +126,10 @@ Audience: internal editorial drafting only.
 
 At each completion checkpoint the agent reviews the whole increment, including
 maintenance, infrastructure and workflow changes. It records each qualifying
-story without prompting and mentions the entry or a capture blocker at handoff.
+story without prompting. Visual stories include available, safe illustrations
+of the design process and an animated preview or stills when motion matters.
+The final handoff reports **Devlog updated** with entry links, **Devlog reviewed**
+with a reason for no change, or **Devlog pending** with a capture gap.
 For example, record what a restore drill proved and what remained untested.
 A routine backup rotation needs no entry. Later sessions extend the same story. A reader
 can discover changes from Git history under the configured directory.
